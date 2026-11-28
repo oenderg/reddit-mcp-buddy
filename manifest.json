@@ -48,6 +48,10 @@
       "description": "Get full post details including all comments"
     },
     {
+      "name": "get_post_images",
+      "description": "Let the model see the images of a Reddit post: single images, galleries, and comment images"
+    },
+    {
       "name": "user_analysis",
       "description": "Analyze Reddit user profiles, karma, and activity"
     },

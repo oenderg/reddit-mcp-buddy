@@ -151,6 +151,19 @@ Get a post and its comments.
 - Options: comment sorting, depth, link extraction
 ```
 
+### `get_post_images`
+Let the assistant look at a post's images, not just their links. Returns the images as image content plus a short text list saying where each came from.
+```
+- Input: Reddit URL, OR post ID (+ subreddit to save a call)
+- Finds: a post's image, gallery images (in gallery order, with captions), images inline in the post text
+- include_comments: also images posted in comments (default off)
+- max_images: 1-10, default 4
+- max_width: 256-4096, default 1600. The largest size Reddit offers at or under it is used
+- Only i.redd.it, preview.redd.it and external-preview.redd.it are fetched, and redirects to other hosts are refused
+- Each image is capped at 3 MB (a smaller size is tried when one is over) and a call at 8 MB in total
+- Each image download counts as one request against the rate limit
+```
+
 ### `user_analysis`
 Analyze a Reddit user's profile.
 ```
@@ -184,7 +197,7 @@ Get explanations of Reddit terms. Works offline, with no credentials.
 
 ### Write tools (opt-in)
 
-`create_post`, `add_comment`, and `subreddit_rules` only appear when you enable posting; read-only installs see exactly the six tools above. Details in [Posting (v1.2.0)](#posting-v120).
+`create_post`, `add_comment`, and `subreddit_rules` only appear when you enable posting; read-only installs see exactly the seven tools above. Details in [Posting (v1.2.0)](#posting-v120).
 
 ## NSFW content
 NSFW posts and subreddits are left out by default. When you ask for them, the assistant can set `include_nsfw` on `browse_subreddit`, `search_reddit` or `find_subreddits` for that one call. To change the rule for the whole server, set `REDDIT_BUDDY_NSFW`:
